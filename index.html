@@ -3,160 +3,161 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rafał "Armani" Kąkolewski | Oficjalna Legenda</title>
+    <title>Rafał "Armani" Kąkolewski | Empire</title>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;900&family=Oswald:wght@700&display=swap" rel="stylesheet">
     <style>
         :root {
             --gold: #D4AF37;
-            --black: #0a0a0a;
-            --red: #ff0000;
-            --gray: #1c1c1c;
+            --black: #050505;
+            --red: #8B0000;
         }
         body { 
             background-color: var(--black); 
-            color: white; 
+            color: #eee; 
             font-family: 'Montserrat', sans-serif; 
             margin: 0; 
+            display: grid;
+            grid-template-columns: 300px 1fr 300px;
+            min-height: 100vh;
             overflow-x: hidden;
         }
-        /* Nowoczesny Hero Section */
-        header {
-            height: 60vh;
+
+        /* EFEKT WEJŚCIA NAZWY */
+        @keyframes fadeInTitle {
+            0% { opacity: 0; transform: translateY(30px) scale(0.9); filter: blur(10px); }
+            100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+        }
+
+        .main-title {
+            animation: fadeInTitle 2s ease-out forwards;
+            font-family: 'Oswald', sans-serif;
+            font-size: 4rem;
+            color: var(--gold);
+            text-transform: uppercase;
+            letter-spacing: 10px;
+            margin: 0;
+            text-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+        }
+
+        /* BOCZNE KOLUMNY */
+        .sidebar {
+            background: #111;
+            padding: 20px;
             display: flex;
             flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1544111306-0370f707f7c4?q=80&w=2000&auto=format&fit=crop'); /* Tło z teksturą */
-            background-size: cover;
-            border-bottom: 2px solid var(--gold);
+            gap: 20px;
+            border: 1px solid #222;
         }
-        h1 { 
-            font-family: 'Oswald', sans-serif; 
-            font-size: 5rem; 
-            margin: 0; 
-            letter-spacing: -2px; 
-            text-transform: uppercase;
-            color: var(--gold);
-        }
-        .subtitle { font-size: 1.2rem; letter-spacing: 5px; text-transform: uppercase; color: #888; }
 
-        .container { max-width: 1000px; margin: -50px auto 50px; padding: 20px; }
+        .photo-frame {
+            border: 2px solid var(--gold);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+        }
+        .photo-frame img { width: 100%; display: block; filter: contrast(1.1); transition: 0.5s; }
+        .photo-frame img:hover { transform: scale(1.05); }
+
+        /* TREŚĆ ŚRODKOWA */
+        main { padding: 50px; text-align: center; }
         
-        .card { 
-            background: var(--gray); 
-            padding: 40px; 
-            border-radius: 20px; 
-            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
-            border: 1px solid #333;
-        }
-
-        .story-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-top: 40px; }
-        .story-item { background: #252525; padding: 25px; border-radius: 15px; transition: 0.3s; }
-        .story-item:hover { border-color: var(--red); transform: translateY(-5px); }
-        h2 { color: var(--gold); font-family: 'Oswald', sans-serif; text-transform: uppercase; }
-
-        /* Stylizacja dla Zuzanny */
-        .diva-box { 
-            margin-top: 50px; 
-            padding: 30px; 
-            background: linear-gradient(45deg, #1a1a1a, #333); 
-            border: 1px solid var(--gold);
-            text-align: center;
-            border-radius: 15px;
-        }
-        .kosowniczka { color: var(--red); font-weight: 900; text-transform: uppercase; }
-
-        /* Mechanika Wygranej i Resetu */
-        .action-area { 
-            margin-top: 60px; 
-            text-align: center; 
-            padding: 50px; 
-            background: var(--gold); 
-            color: black; 
+        .article {
+            background: rgba(255,255,255,0.03);
+            padding: 30px;
             border-radius: 20px;
+            margin-bottom: 30px;
+            text-align: left;
+            border-left: 4px solid var(--red);
         }
-        .btn-strike { 
-            background: black; 
-            color: white; 
-            padding: 20px 50px; 
-            font-family: 'Oswald', sans-serif; 
-            font-size: 1.5rem; 
-            border: none; 
-            cursor: pointer; 
-            text-transform: uppercase;
-            transition: 0.2s;
-        }
-        .btn-strike:hover { background: var(--red); transform: scale(1.1); }
-        
-        #win-screen { display: none; }
-        #reset-link { 
-            display: block; 
-            margin-top: 20px; 
-            text-decoration: underline; 
-            cursor: pointer; 
-            font-weight: bold; 
-            text-transform: uppercase;
-            font-size: 0.8rem;
-        }
+        h2 { color: var(--gold); text-transform: uppercase; font-family: 'Oswald'; }
 
-        @media (max-width: 768px) {
-            .story-grid { grid-template-columns: 1fr; }
-            h1 { font-size: 3rem; }
+        /* PRZYCISK I RESET */
+        .action-box {
+            background: var(--gold);
+            color: black;
+            padding: 40px;
+            border-radius: 20px;
+            margin-top: 50px;
+        }
+        .btn {
+            background: black;
+            color: white;
+            padding: 15px 40px;
+            font-family: 'Oswald';
+            border: none;
+            cursor: pointer;
+            font-size: 1.2rem;
+            text-transform: uppercase;
+        }
+        #win-msg { display: none; }
+        .reset { cursor: pointer; text-decoration: underline; display: block; margin-top: 15px; font-size: 0.8rem; }
+
+        @media (max-width: 1000px) {
+            body { grid-template-columns: 1fr; }
+            .sidebar { display: none; }
         }
     </style>
 </head>
 <body>
 
-<header>
-    <p class="subtitle">The One and Only</p>
-    <h1>RAFAŁ ARMANI</h1>
-    <p style="color: var(--gold); margin-top: 10px;">KĄKOLEWSKI EMPIRE</p>
-</header>
+    <aside class="sidebar">
+        <div class="photo-frame">
+            <img src="Zrzut ekranu 2025-06-12 195220.png" alt="Rafał Armani 1">
+        </div>
+        <p style="text-align: center; color: var(--gold); font-weight: bold;">MOC I CHARAKTER</p>
+        <div class="photo-frame">
+            <img src="styl na pieska.png" alt="Diva Zuzanna">
+        </div>
+    </aside>
 
-<div class="container">
-    <div class="card">
-        <div class="story-grid">
-            <div class="story-item">
-                <h2>Strach u DJ-ów</h2>
-                <p>Mówią, że każdy DJ w promieniu 100 kilometrów czuje dreszcze, gdy Rafał wchodzi do klubu. Legenda głosi, że gdy w ręce Armaniego trafia <strong>kij bejsbolowy</strong>, muzyka nie tylko cichnie – ona zaczyna błagać o litość.</p>
-            </div>
-            <div class="story-item">
-                <h2>Bejsbolowy Honor</h2>
-                <p>To nie jest tylko sport. To sposób na życie. Jedno zamachnięcie Rafała wystarczy, by rozwiązać każdy problem z rynnami, które ucierpiały podczas feralnego Halloween.</p>
-            </div>
+    <main>
+        <header>
+            <p style="letter-spacing: 5px; color: var(--red); font-weight: 900;">OFFICIAL EMPIRE</p>
+            <h1 class="main-title">RAFAŁ ARMANI</h1>
+            <p style="color: #888;">TATA GWIAZDY ZUZANNY KĄKOLEWSKIEJ</p>
+        </header>
+
+        <div class="article">
+            <h2>Legenda Bejsbola</h2>
+            <p>Każdy DJ w regionie wie, że gdy Rafał Armani pojawia się z bejsbolem, kończą się żarty, a zaczyna respekt. To historia pisana siłą charakteru i niezłomnymi zasadami.</p>
         </div>
 
-        <div class="diva-box">
-            <h2>Duma Ojca</h2>
-            <p>Rafał Kąkolewski to ojciec znanej divy, top modelki i gwiazdy – <strong>Zuzanny Kąkolewskiej</strong>. Prawdziwej <span class="kosowniczka">kosowniczki</span>, która podbija światowe wybiegi z takim samym wdziękiem, z jakim jej tata trzyma porządek na dzielnicy.</p>
+        <div class="article">
+            <h2>Diva Modelingu</h2>
+            <p>Zuzanna Kąkolewska – modelka, gwiazda i "kosowniczka". Razem z ojcem tworzą duet, przed którym drżą wybiegi i kluby. To czysty prestiż rodu Kąkolewskich.</p>
         </div>
 
-        <div class="action-area" id="main-action">
-            <div id="start-state">
-                <h2>WEJDŹ DO GRY RAFAŁA</h2>
-                <p>Kliknij, jeśli masz odwagę zmierzyć się z legendą.</p>
-                <button class="btn-strike" onclick="doWin()">WYKONAJ RZUT</button>
+        <div class="action-box">
+            <div id="start">
+                <h3>POTWIERDŹ SWOJĄ LOJALNOŚĆ</h3>
+                <button class="btn" onclick="win()">DOŁĄCZ DO ELITY</button>
             </div>
-
-            <div id="win-screen">
-                <h1 style="color: black; font-size: 3rem;">HOME RUN!</h1>
-                <p>DJ-E UCIEKAJĄ, RYNNY NAPRAWIONE. SZACUNEK ZDOBYTY.</p>
-                <div id="reset-link" onclick="doReset()">[ RESETUJ I WRÓĆ DO CIENIA ]</div>
+            <div id="win-msg">
+                <h2 style="color: black;">STATUS: ZATWIERDZONY</h2>
+                <p>Jesteś w rodzinie Kąkolewskich. DJ-e mogą zacząć się bać.</p>
+                <span class="reset" onclick="reset()">[ RESETUJ STATUS ]</span>
             </div>
         </div>
-    </div>
-</div>
+    </main>
 
-<script>
-    function doWin() {
-        document.getElementById('start-state').style.display = 'none';
-        document.getElementById('win-screen').style.display = 'block';
-    }
-    function doReset() {
-        document.getElementById('start-state').style.display = 'block';
-        document.getElementById('win-screen').style.display = 'none';
-    }
-</script>
+    <aside class="sidebar">
+        <div class="photo-frame">
+            <img src="Zrzut ekranu 2025-06-12 201915.png" alt="Rafał Armani 2">
+        </div>
+        <div class="article" style="margin-top: 20px; border-left: none; border-right: 4px solid var(--red); text-align: right;">
+            <p>Rynny zniszczone w Halloween zostały pomszczone. Armani pilnuje porządku.</p>
+        </div>
+    </aside>
 
+    <script>
+        function win() {
+            document.getElementById('start').style.display = 'none';
+            document.getElementById('win-msg').style.display = 'block';
+        }
+        function reset() {
+            document.getElementById('start').style.display = 'block';
+            document.getElementById('win-msg').style.display = 'none';
+        }
+    </script>
 </body>
 </html>
