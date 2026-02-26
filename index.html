@@ -2,74 +2,159 @@
 <html lang="pl">
 <head>
     <meta charset="UTF-8">
-    <title>Rafał Kąkolewski - Armani Empire</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rafał "Armani" Kąkolewski | Oficjalna Legenda</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;900&family=Oswald:wght@700&display=swap" rel="stylesheet">
     <style>
         :root {
-            --gray: #2C2C2C;
-            --beige: #D2B48C;
-            --red: #8B0000;
-            --cream: #FFFDD0;
+            --gold: #D4AF37;
+            --black: #0a0a0a;
+            --red: #ff0000;
+            --gray: #1c1c1c;
         }
-        body { font-family: 'Playfair Display', serif; margin: 0; background-color: var(--cream); color: var(--gray); text-align: center; }
-        header { background: var(--gray); color: white; padding: 80px 20px; border-bottom: 5px solid var(--beige); }
-        h1 { letter-spacing: 8px; text-transform: uppercase; font-size: 3em; margin: 0; }
-        .family-tag { color: var(--beige); font-style: italic; font-size: 1.2em; margin-top: 10px; }
+        body { 
+            background-color: var(--black); 
+            color: white; 
+            font-family: 'Montserrat', sans-serif; 
+            margin: 0; 
+            overflow-x: hidden;
+        }
+        /* Nowoczesny Hero Section */
+        header {
+            height: 60vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1544111306-0370f707f7c4?q=80&w=2000&auto=format&fit=crop'); /* Tło z teksturą */
+            background-size: cover;
+            border-bottom: 2px solid var(--gold);
+        }
+        h1 { 
+            font-family: 'Oswald', sans-serif; 
+            font-size: 5rem; 
+            margin: 0; 
+            letter-spacing: -2px; 
+            text-transform: uppercase;
+            color: var(--gold);
+        }
+        .subtitle { font-size: 1.2rem; letter-spacing: 5px; text-transform: uppercase; color: #888; }
+
+        .container { max-width: 1000px; margin: -50px auto 50px; padding: 20px; }
         
-        .content { max-width: 900px; margin: 40px auto; padding: 20px; background: white; box-shadow: 0 0 20px rgba(0,0,0,0.1); }
-        section { margin: 30px 0; padding: 20px; border-bottom: 1px solid #eee; }
-        h2 { color: var(--red); text-transform: uppercase; letter-spacing: 2px; }
+        .card { 
+            background: var(--gray); 
+            padding: 40px; 
+            border-radius: 20px; 
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+            border: 1px solid #333;
+        }
+
+        .story-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-top: 40px; }
+        .story-item { background: #252525; padding: 25px; border-radius: 15px; transition: 0.3s; }
+        .story-item:hover { border-color: var(--red); transform: translateY(-5px); }
+        h2 { color: var(--gold); font-family: 'Oswald', sans-serif; text-transform: uppercase; }
+
+        /* Stylizacja dla Zuzanny */
+        .diva-box { 
+            margin-top: 50px; 
+            padding: 30px; 
+            background: linear-gradient(45deg, #1a1a1a, #333); 
+            border: 1px solid var(--gold);
+            text-align: center;
+            border-radius: 15px;
+        }
+        .kosowniczka { color: var(--red); font-weight: 900; text-transform: uppercase; }
+
+        /* Mechanika Wygranej i Resetu */
+        .action-area { 
+            margin-top: 60px; 
+            text-align: center; 
+            padding: 50px; 
+            background: var(--gold); 
+            color: black; 
+            border-radius: 20px;
+        }
+        .btn-strike { 
+            background: black; 
+            color: white; 
+            padding: 20px 50px; 
+            font-family: 'Oswald', sans-serif; 
+            font-size: 1.5rem; 
+            border: none; 
+            cursor: pointer; 
+            text-transform: uppercase;
+            transition: 0.2s;
+        }
+        .btn-strike:hover { background: var(--red); transform: scale(1.1); }
         
-        .highlight { border: 2px solid var(--red); padding: 20px; margin: 20px 0; background: #fff5f5; }
-        
-        /* Twoja mechanika wygranej z resetem */
-        .interaction { margin: 50px 0; padding: 30px; background: var(--gray); color: white; }
-        .btn { background: var(--beige); color: var(--gray); border: none; padding: 15px 40px; font-weight: bold; cursor: pointer; text-transform: uppercase; transition: 0.4s; }
-        .btn:hover { background: var(--red); color: white; }
-        #win-msg { display: none; font-size: 1.5em; color: var(--beige); margin: 20px 0; letter-spacing: 2px; }
-        #reset-btn { display: none; margin-top: 20px; background: none; border: 1px solid white; color: white; padding: 5px 15px; cursor: pointer; opacity: 0.6; }
+        #win-screen { display: none; }
+        #reset-link { 
+            display: block; 
+            margin-top: 20px; 
+            text-decoration: underline; 
+            cursor: pointer; 
+            font-weight: bold; 
+            text-transform: uppercase;
+            font-size: 0.8rem;
+        }
+
+        @media (max-width: 768px) {
+            .story-grid { grid-template-columns: 1fr; }
+            h1 { font-size: 3rem; }
+        }
     </style>
 </head>
 <body>
 
 <header>
-    <h1>RAFAŁ KĄKOLEWSKI</h1>
-    <div class="family-tag">The Armani Legend | Tata divy Zuzanny Kąkolewskiej</div>
+    <p class="subtitle">The One and Only</p>
+    <h1>RAFAŁ ARMANI</h1>
+    <p style="color: var(--gold); margin-top: 10px;">KĄKOLEWSKI EMPIRE</p>
 </header>
 
-<div class="content">
-    <section>
-        <h2>Historia Dynastii</h2>
-        <p>Rafał Kąkolewski, znany w świecie mody jako filar marki Armani, to człowiek, który stworzył fundamenty elegancji. Jako ojciec słynnej divy <strong>Zuzanny Kąkolewskiej</strong>, od lat dba o prestiż nazwiska w każdym detalu.</p>
-    </section>
+<div class="container">
+    <div class="card">
+        <div class="story-grid">
+            <div class="story-item">
+                <h2>Strach u DJ-ów</h2>
+                <p>Mówią, że każdy DJ w promieniu 100 kilometrów czuje dreszcze, gdy Rafał wchodzi do klubu. Legenda głosi, że gdy w ręce Armaniego trafia <strong>kij bejsbolowy</strong>, muzyka nie tylko cichnie – ona zaczyna błagać o litość.</p>
+            </div>
+            <div class="story-item">
+                <h2>Bejsbolowy Honor</h2>
+                <p>To nie jest tylko sport. To sposób na życie. Jedno zamachnięcie Rafała wystarczy, by rozwiązać każdy problem z rynnami, które ucierpiały podczas feralnego Halloween.</p>
+            </div>
+        </div>
 
-    <section>
-        <h2>Bejsbol i Dyscyplina</h2>
-        <p>Pasja do bejsbola nauczyła Rafała strategicznego myślenia. Każdy projekt jest jak precyzyjny Home Run – trafia prosto w sedno luksusu.</p>
-    </section>
+        <div class="diva-box">
+            <h2>Duma Ojca</h2>
+            <p>Rafał Kąkolewski to ojciec znanej divy, top modelki i gwiazdy – <strong>Zuzanny Kąkolewskiej</strong>. Prawdziwej <span class="kosowniczka">kosowniczki</span>, która podbija światowe wybiegi z takim samym wdziękiem, z jakim jej tata trzyma porządek na dzielnicy.</p>
+        </div>
 
-    <div class="highlight">
-        <h2>Incydent z Rynnami (Halloween)</h2>
-        <p>Legenda głosi, że po wielkim zniszczeniu rynien w pewną noc Halloween, Rafał Kąkolewski osobiście opracował technologię "Armani-Shield", która chroni domostwa z taką samą gracją, z jaką jego ubrania chronią ciało.</p>
-    </div>
+        <div class="action-area" id="main-action">
+            <div id="start-state">
+                <h2>WEJDŹ DO GRY RAFAŁA</h2>
+                <p>Kliknij, jeśli masz odwagę zmierzyć się z legendą.</p>
+                <button class="btn-strike" onclick="doWin()">WYKONAJ RZUT</button>
+            </div>
 
-    <div class="interaction">
-        <h3>DOŁĄCZ DO ELITY RAFAŁA</h3>
-        <button class="btn" id="main-btn" onclick="activateWin()">Zatwierdź Prestiż</button>
-        <div id="win-msg">ZAAKCEPTOWANO. RODZINA KĄKOLEWSKICH WITA.</div>
-        <button id="reset-btn" onclick="resetState()">[ POWRÓT DO POCZĄTKU ]</button>
+            <div id="win-screen">
+                <h1 style="color: black; font-size: 3rem;">HOME RUN!</h1>
+                <p>DJ-E UCIEKAJĄ, RYNNY NAPRAWIONE. SZACUNEK ZDOBYTY.</p>
+                <div id="reset-link" onclick="doReset()">[ RESETUJ I WRÓĆ DO CIENIA ]</div>
+            </div>
+        </div>
     </div>
 </div>
 
 <script>
-    function activateWin() {
-        document.getElementById('main-btn').style.display = 'none';
-        document.getElementById('win-msg').style.display = 'block';
-        document.getElementById('reset-btn').style.display = 'inline-block';
+    function doWin() {
+        document.getElementById('start-state').style.display = 'none';
+        document.getElementById('win-screen').style.display = 'block';
     }
-    function resetState() {
-        document.getElementById('main-btn').style.display = 'inline-block';
-        document.getElementById('win-msg').style.display = 'none';
-        document.getElementById('reset-btn').style.display = 'none';
+    function doReset() {
+        document.getElementById('start-state').style.display = 'block';
+        document.getElementById('win-screen').style.display = 'none';
     }
 </script>
 
