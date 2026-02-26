@@ -2,54 +2,76 @@
 <html lang="pl">
 <head>
     <meta charset="UTF-8">
-    <title>Armani Showcase</title>
+    <title>Rafał Kąkolewski - Armani Empire</title>
     <style>
-        body { 
-            background-color: #E2DFD2; /* Beż */
-            color: #333; 
-            font-family: 'Times New Roman', serif; 
-            margin: 0; 
-            display: flex; 
-            align-items: center; 
-            justify-content: center; 
-            height: 100vh; 
-            text-align: center;
+        :root {
+            --gray: #2C2C2C;
+            --beige: #D2B48C;
+            --red: #8B0000;
+            --cream: #FFFDD0;
         }
-        .card {
-            background: #F5F5F5; /* Jasny szary */
-            padding: 60px;
-            border: 1px solid #4A4A4A;
-            box-shadow: 15px 15px 0px #A52A2A; /* Czerwony akcent */
-        }
-        h1 { letter-spacing: 12px; text-transform: uppercase; border-bottom: 1px solid #333; padding-bottom: 15px; }
-        .btn { 
-            background: #333; color: white; border: none; padding: 15px 30px; 
-            cursor: pointer; text-transform: uppercase; letter-spacing: 2px; margin-top: 20px;
-        }
-        .btn:hover { background: #A52A2A; }
-        #msg { display: none; color: #A52A2A; margin-top: 20px; font-weight: bold; }
-        #res { display: none; background: none; border: 1px solid #ccc; cursor: pointer; margin-top: 10px; font-size: 10px; }
+        body { font-family: 'Playfair Display', serif; margin: 0; background-color: var(--cream); color: var(--gray); text-align: center; }
+        header { background: var(--gray); color: white; padding: 80px 20px; border-bottom: 5px solid var(--beige); }
+        h1 { letter-spacing: 8px; text-transform: uppercase; font-size: 3em; margin: 0; }
+        .family-tag { color: var(--beige); font-style: italic; font-size: 1.2em; margin-top: 10px; }
+        
+        .content { max-width: 900px; margin: 40px auto; padding: 20px; background: white; box-shadow: 0 0 20px rgba(0,0,0,0.1); }
+        section { margin: 30px 0; padding: 20px; border-bottom: 1px solid #eee; }
+        h2 { color: var(--red); text-transform: uppercase; letter-spacing: 2px; }
+        
+        .highlight { border: 2px solid var(--red); padding: 20px; margin: 20px 0; background: #fff5f5; }
+        
+        /* Twoja mechanika wygranej z resetem */
+        .interaction { margin: 50px 0; padding: 30px; background: var(--gray); color: white; }
+        .btn { background: var(--beige); color: var(--gray); border: none; padding: 15px 40px; font-weight: bold; cursor: pointer; text-transform: uppercase; transition: 0.4s; }
+        .btn:hover { background: var(--red); color: white; }
+        #win-msg { display: none; font-size: 1.5em; color: var(--beige); margin: 20px 0; letter-spacing: 2px; }
+        #reset-btn { display: none; margin-top: 20px; background: none; border: 1px solid white; color: white; padding: 5px 15px; cursor: pointer; opacity: 0.6; }
     </style>
 </head>
 <body>
-    <div class="card">
-        <h1>ARMANI</h1>
-        <p>Elegancja w każdym detalu.</p>
-        <button class="btn" id="b" onclick="go()">Zapisz się</button>
-        <div id="msg">ZAPISANO POMYŚLNIE</div>
-        <button id="res" onclick="rs()">RESETUJ</button>
+
+<header>
+    <h1>RAFAŁ KĄKOLEWSKI</h1>
+    <div class="family-tag">The Armani Legend | Tata divy Zuzanny Kąkolewskiej</div>
+</header>
+
+<div class="content">
+    <section>
+        <h2>Historia Dynastii</h2>
+        <p>Rafał Kąkolewski, znany w świecie mody jako filar marki Armani, to człowiek, który stworzył fundamenty elegancji. Jako ojciec słynnej divy <strong>Zuzanny Kąkolewskiej</strong>, od lat dba o prestiż nazwiska w każdym detalu.</p>
+    </section>
+
+    <section>
+        <h2>Bejsbol i Dyscyplina</h2>
+        <p>Pasja do bejsbola nauczyła Rafała strategicznego myślenia. Każdy projekt jest jak precyzyjny Home Run – trafia prosto w sedno luksusu.</p>
+    </section>
+
+    <div class="highlight">
+        <h2>Incydent z Rynnami (Halloween)</h2>
+        <p>Legenda głosi, że po wielkim zniszczeniu rynien w pewną noc Halloween, Rafał Kąkolewski osobiście opracował technologię "Armani-Shield", która chroni domostwa z taką samą gracją, z jaką jego ubrania chronią ciało.</p>
     </div>
-    <script>
-        function go() { 
-            document.getElementById('b').style.display='none'; 
-            document.getElementById('msg').style.display='block'; 
-            document.getElementById('res').style.display='inline-block';
-        }
-        function rs() { 
-            document.getElementById('b').style.display='inline-block'; 
-            document.getElementById('msg').style.display='none'; 
-            document.getElementById('res').style.display='none';
-        }
-    </script>
+
+    <div class="interaction">
+        <h3>DOŁĄCZ DO ELITY RAFAŁA</h3>
+        <button class="btn" id="main-btn" onclick="activateWin()">Zatwierdź Prestiż</button>
+        <div id="win-msg">ZAAKCEPTOWANO. RODZINA KĄKOLEWSKICH WITA.</div>
+        <button id="reset-btn" onclick="resetState()">[ POWRÓT DO POCZĄTKU ]</button>
+    </div>
+</div>
+
+<script>
+    function activateWin() {
+        document.getElementById('main-btn').style.display = 'none';
+        document.getElementById('win-msg').style.display = 'block';
+        document.getElementById('reset-btn').style.display = 'inline-block';
+    }
+    function resetState() {
+        document.getElementById('main-btn').style.display = 'inline-block';
+        document.getElementById('win-msg').style.display = 'none';
+        document.getElementById('reset-btn').style.display = 'none';
+    }
+</script>
+
 </body>
 </html>
