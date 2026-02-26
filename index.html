@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Armani Showcase</title>
+    <style>
+        body { 
+            background-color: #E2DFD2; /* Beż */
+            color: #333; 
+            font-family: 'Times New Roman', serif; 
+            margin: 0; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            height: 100vh; 
+            text-align: center;
+        }
+        .card {
+            background: #F5F5F5; /* Jasny szary */
+            padding: 60px;
+            border: 1px solid #4A4A4A;
+            box-shadow: 15px 15px 0px #A52A2A; /* Czerwony akcent */
+        }
+        h1 { letter-spacing: 12px; text-transform: uppercase; border-bottom: 1px solid #333; padding-bottom: 15px; }
+        .btn { 
+            background: #333; color: white; border: none; padding: 15px 30px; 
+            cursor: pointer; text-transform: uppercase; letter-spacing: 2px; margin-top: 20px;
+        }
+        .btn:hover { background: #A52A2A; }
+        #msg { display: none; color: #A52A2A; margin-top: 20px; font-weight: bold; }
+        #res { display: none; background: none; border: 1px solid #ccc; cursor: pointer; margin-top: 10px; font-size: 10px; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>ARMANI</h1>
+        <p>Elegancja w każdym detalu.</p>
+        <button class="btn" id="b" onclick="go()">Zapisz się</button>
+        <div id="msg">ZAPISANO POMYŚLNIE</div>
+        <button id="res" onclick="rs()">RESETUJ</button>
+    </div>
+    <script>
+        function go() { 
+            document.getElementById('b').style.display='none'; 
+            document.getElementById('msg').style.display='block'; 
+            document.getElementById('res').style.display='inline-block';
+        }
+        function rs() { 
+            document.getElementById('b').style.display='inline-block'; 
+            document.getElementById('msg').style.display='none'; 
+            document.getElementById('res').style.display='none';
+        }
+    </script>
+</body>
+</html>
